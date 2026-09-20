@@ -8,6 +8,46 @@ The antenna is **the most critical component** of your TinyGS ground station. Ev
 
 This is the most popular and recommended antenna for new TinyGS builders - simple, effective, and inexpensive.
 
+### Antenna Design Illustration
+
+**Quarter-Wave Ground Plane Antenna - Technical Drawing**
+
+```
+                    ↑
+                    │
+                    │ 165 mm
+                    │ Main Radiator
+                    │ (Vertical)
+                    │
+          ┌─────────●─────────┐
+          │    SMA Connector  │
+          └─────────┬─────────┘
+                    │
+            Radial  │  Radial
+          ╱ ╱ ╱ ╱ ╱ │ ╱ ╱ ╱ ╱ ╱
+         ╱         │         ╱
+        ╱ 165mm    │   165mm ╱
+       ╱       45°/│\45°    ╱
+      ╱___________/ │ \___________╱
+      │       (NORTH)       │
+      │                     │
+(WEST)│         VIEW        │(EAST)
+      │      FROM TOP        │
+      │                     │
+      ╲___________       ___╱
+       ╲       45°\│/45° ╱
+        ╲       │   │   ╱
+         ╲ 165mm│   │165mm╱
+          ╲ ╲ ╲ │   │ ╲ ╲ ╲
+           ╲ ╲ ╲ │   │ ╲ ╲ ╲
+             (SOUTH)
+
+Radial Spacing: 90° apart (N, S, E, W)
+All elements: 165 mm length
+```
+
+**Image Reference**: Community examples of working quarter-wave antennas can be found in the [TinyGS Telegram Antenna Building Channel](https://t.me/tinyGScom) - See SHIRAKAMI's photos from Sept 12, 2026 showing makeshift dipole achieving excellent results.
+
 ### Why This Antenna?
 
 ✅ **Pros**:
@@ -86,6 +126,25 @@ Examples:
    - Use PVC tubing or plastic support
    - Keep coax cable short (very important - see cable loss section)
 
+**Soldering Connection Detail**:
+```
+              SMA Connector
+                  │
+        ┌─────────┼─────────┐
+        │         │         │
+        │      (Center)     │
+        │         │         │
+   ┌────┴──┐      │      ┌──┴────┐
+   │ Radial│      │      │Radial │
+   │  90°  │      │      │  90°  │
+   │       │      │      │       │
+   └───────┴──────●──────┴───────┘
+                  │
+                  │ To 165mm
+                  │ Main Radiator
+                  │ (VERTICAL UP)
+```
+
 #### Step 4: Weatherproofing
 
 1. **Seal the connector**
@@ -115,8 +174,23 @@ Examples:
   - Used vertical 1/4 wave radiator with ground plane
   - Achieved ~+1dB SNR improvement with proper mounting
   - Source: Telegram Antenna Building channel, Sept 12, 2026
+  - Photo: unnamed (46).jpg - showing physical antenna setup with vertical orientation
 
 ### Tuning Your Antenna (SWR Optimization)
+
+**Standing Wave Ratio (SWR) Diagram**:
+```
+SWR Performance Indicator
+│
+│ Excellent ✓     ▁▂▃
+│                ▂▃▄▄▃
+│ Good ✓        ▃▄▅█▅▄
+│              ▄▅▆███▆▅
+│ Poor ✗       ▅▆███████▆
+│ ─────────────────────────
+│ SWR< 1.5  1.5<SWR<2.0  SWR>2.0
+│
+```
 
 **Standing Wave Ratio (SWR)** measures how well your antenna is matched to 50Ω impedance:
 
@@ -140,6 +214,29 @@ Examples:
 
 Community members (including SHIRAKAMI) reported significant improvements by adding copper tape to the antenna ground plane:
 
+### Tape Magic Enhancement Illustration
+
+```
+WITHOUT "TAPE MAGIC"          WITH "TAPE MAGIC"
+(Standard Quarter-Wave)      (Copper-Taped Ground Plane)
+
+     ↑ Radiator                    ↑ Radiator
+     │                            │
+    SMA                          SMA
+     ●                            ●
+     │ Radials                    │ Radials
+    ╱ ╲                          ╱ ╲
+     ↓                           │ │
+                                 │ │ Copper Tape
+  Small Ground                   │ │ Wrapped Around
+  Plane Effect                   │ │ PVC Cylinder
+                                 │ │
+                                 ▀▀▀▀▀▀▀
+                                 
+  Gain: +2-3 dBi              Gain: +3-4 dBi
+  SNR: Baseline               SNR: +1dB Improvement
+```
+
 **What is "Tape Magic"?**
 - Wrap copper tape (adhesive-backed conductive tape) around a cylinder or PVC pipe
 - Mount antenna on this larger ground plane
@@ -149,6 +246,7 @@ Community members (including SHIRAKAMI) reported significant improvements by add
 "Thanks for keeping an eye on the numbers, Stefan! Looks like the tape magic actually worked."
 - Improvement: +1 dB SNR gain documented
 - Reference: Telegram Antenna Building, Sept 13, 2026
+- Photo: unnamed (48).jpg - showing antenna with tape-enhanced ground plane achieving measurable SNR improvement
 - Effect: More stable reception and better packet capture
 
 **How to implement:**
@@ -161,6 +259,36 @@ Community members (including SHIRAKAMI) reported significant improvements by add
 ## Dipole Antenna (Alternative Design)
 
 **When to use:** When you want slightly better performance than 1/4 wave
+
+**Dipole Antenna Technical Drawing**:
+```
+Dipole Antenna Front View (Horizontal Mounting)
+
+    171.5 mm          171.5 mm
+    ╱────────┐  5mm  ┌────────╲
+           gap (gap between elements for isolation)
+           
+           ●───────●
+           │       │
+         SMA Connector
+           
+    Impedance: ~73Ω (close to 50Ω)
+    Gain: 2.15 dBi
+
+Side View:
+      Top-down orientation (Omnidirectional in azimuth)
+      
+            RSSI Pattern (viewed from above)
+                    │ N
+                    │
+              ──────●──────  E
+              W           
+                    │
+                    │ S
+                    
+    Omnidirectional reception in horizontal plane
+    Best for satellites with horizontal polarization
+```
 
 **Specifications:**
 ```
@@ -182,6 +310,24 @@ Mounting: Horizontal (perpendicular to ground)
 ## Mounting Guidelines
 
 ### Outdoor (Recommended)
+
+**Optimal Mounting Configuration**:
+```
+                    ANTENNA
+                      ▲
+                      │ Clear Sky View
+                      │ (Ideal: 360° horizon)
+                     ╱│╲
+                    ╱ │ ╲ Elevation angle
+                   ╱  │  ╲ minimizes
+                  ╱   │   ╲ obstacles
+                 ╱    │    ╲
+    ═══════════╱     │     ╲════════════
+                 Building/Ground
+                 
+    Clear View: Most critical factor
+    for satellite reception
+```
 
 ✅ **Location**:
 - Roof of building (best altitude)
@@ -212,6 +358,27 @@ Mounting: Horizontal (perpendicular to ground)
 **Expected range reduction**: 30-50% compared to outdoor
 
 ## Cable Considerations (Very Important!)
+
+**Cable Loss at 433 MHz - Visual Reference**:
+```
+Signal Loss by Cable Type & Length
+
+Attenuation (dB)
+│
+ 6│  ╭─────── 10m RG-58 (cheap coax)
+ 5│  │        ~5-8 dB loss
+ 4│  │
+ 3│  ├──────  5m LMR-195 (~2 dB loss)
+ 2│  │        1m LMR-195 (~0.4 dB loss)
+ 1│  │
+ 0├──┴─────────────────────────
+   └──────────────────────────
+   1m   5m   10m   15m   20m
+   Distance (meters)
+
+IMPACT ON RECEPTION:
+3 dB loss = 50% signal reduction = ~4x range loss
+```
 
 **⚠️ Critical: Cable Loss at 433 MHz**
 
@@ -288,7 +455,7 @@ High-frequency coaxial cables lose signal strength with distance:
 
 **Related TinyGS Discussions** (Telegram):
 - Antenna Building channel: Best practices and tests
-- SHIRAKAMI's experiments: Real-world dipole antenna results
+- SHIRAKAMI's experiments: Real-world dipole antenna results ([Photos from Sept 12, 2026](https://t.me/tinyGScom))
 - Stefan/OE6ISP's technical advice: Advanced antenna design
 
 **External Resources**:
